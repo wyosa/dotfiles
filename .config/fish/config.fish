@@ -1,37 +1,14 @@
 # ==================
 # FISH
 # ==================
-set -U fish_greeting
+set -g fish_greeting
 
-# ==================
-# PATH CONFIGURATION
-# ==================
-fish_add_path /Users/tokyo/.bun/bin
-fish_add_path /opt/homebrew/bin
-fish_add_path $HOME/go/bin
-fish_add_path $HOME/.local/bin/nvim/bin
-fish_add_path $HOME/.local/bin
-fish_add_path $HOME/.cargo/bin
-fish_add_path $HOME/.luarocks/bin
-
-# ==================
-# PYTHON ENVIRONMENT
-# ==================
-set -gx PYENV_ROOT $HOME/.pyenv
-fish_add_path $PYENV_ROOT/bin
-
-if status is-interactive
-    pyenv init --path | source
-    pyenv init - | source
-    pyenv virtualenv-init - | source
-end
-
-alias brew='env PATH=(string replace (pyenv root)/shims "" "$PATH") brew'
 
 # ==================
 # PROMPT
 # ==================
 function fish_prompt
+    # Colors
     set -l normal (set_color normal)
 
     # Virtual environment info
@@ -41,30 +18,28 @@ function fish_prompt
         set venv_info "($venv_name) "
     end
 
-    # Current directory info
-    set -l current_dir (pwd)
+    # Current directory with shortening
     set -l pwd_info ""
+    set -l current_dir (pwd)
 
     if test "$current_dir" = "$HOME"
-        set pwd_info (whoami)
-    else if string match -q "$HOME/*" "$current_dir"
-        set -l relative_path (string replace "$HOME/" "" "$current_dir")
-        set -l dir_name (basename "$current_dir")
-
-        if test "$relative_path" = "$dir_name"
-            set pwd_info "~/$dir_name"
-        else
-            set pwd_info "~/…/$dir_name"
-        end
+        set -l username (whoami)
+        set pwd_info "$username"
     else
-        set pwd_info "$current_dir"
+        set -l dir_name (basename "$current_dir")
+        set -l relative_path (string replace "$HOME/" "" "$current_dir")
+
+        if test "$relative_path" != (basename "$relative_path")
+            set pwd_info "~/…/$dir_name"
+        else
+            set pwd_info "~/$dir_name"
+        end
     end
 
     # Git branch info
     set -l git_branch ""
-    if git rev-parse --is-inside-work-tree >/dev/null 2>&1
+    if git rev-parse --git-dir >/dev/null 2>&1
         set git_branch (git branch --show-current 2>/dev/null)
-
         if test -n "$git_branch"
             set git_branch " [$git_branch]"
         end
@@ -73,11 +48,55 @@ function fish_prompt
     echo -n "$normal$venv_info$pwd_info$git_branch ) "
 end
 
+
+
+# ==================
+# PATH CONFIGURATION
+# ==================
+set -gx PYENV_ROOT $HOME/.pyenv
+
+set -gx PATH \
+    $PYENV_ROOT/bin \
+    $HOME/.bun/bin \
+    /opt/homebrew/bin \
+    /opt/homebrew/sbin \
+    $HOME/go/bin \
+    $HOME/.local/bin/nvim/bin \
+    $HOME/.local/bin \
+    $HOME/.cargo/bin \
+    $HOME/.luarocks/bin \
+    /usr/local/sbin \
+    /usr/local/bin \
+    /Library/Apple/usr/bin \
+    /usr/bin \
+    /bin \
+    /usr/sbin \
+    /sbin \
+    $PATH
+
+if command -q mise
+    mise activate fish | source
+end
+
+
+# ==================
+# PYTHON ENVIRONMENT
+# ==================
+if command -q pyenv
+    status --is-interactive; and pyenv init --path | source
+    status --is-interactive; and pyenv init - | source
+    status --is-interactive; and pyenv virtualenv-init - | source
+    alias brew="env PATH=(string replace (pyenv root)/shims '' \"$PATH\") brew"
+end
+
+
 # ==================
 # ALIASES
 # ==================
 
-# ==================
+
+# =================
 # DEVELOPMENT TOOLS
-# ==================
-source ~/.orbstack/shell/init2.fish 2>/dev/null || :
+# =================
+# OrbStack integration
+test -f ~/.orbstack/shell/init2.fish; and source ~/.orbstack/shell/init2.fish
