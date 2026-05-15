@@ -1,5 +1,5 @@
 [user]
-	name = wyosa
-	email = email@example.com
+	name = ...
+	email = ...
 [pull]
 	rebase = true

@@ -2,6 +2,11 @@
 .DS_Store
 Desktop.ini
 
+# machine-local state and secrets
+.config/fish/fish_variables
+.gitconfig
+.wakatime
+
 # opencode files
 node_modules
 package-lock.json
