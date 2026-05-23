@@ -77,57 +77,73 @@ If Command Line Tools were missing, `setup.sh` starts Apple's installer and stop
 `setup.sh` runs these scripts in this order:
 
 ```sh
-./brew.sh
-./submodules.sh
-./bootstrap.sh
-./mise.sh
-./.macos
+./scripts/brew.sh
+./scripts/lfs.sh
+./scripts/submodules.sh
+./scripts/bootstrap.sh
+./scripts/tmux.sh
+./scripts/mise.sh
+./scripts/macos.sh
 ```
 
 The order matters:
 
-1. `brew.sh` installs Homebrew, formulae, casks, Go tools, and App Store apps from `Brewfile`.
-2. `submodules.sh` initializes git submodules such as `.config/nvim`.
-3. `bootstrap.sh` links dotfiles into `$HOME` and backs up existing files to `~/.dotfiles-backup/<timestamp>`.
-4. `mise.sh` trusts the repo-local mise config and installs configured tool versions.
-5. `.macos` applies macOS settings, Dock layout, power settings, firewall, default shell, default browser, and login LaunchAgents.
+1. `scripts/brew.sh` installs Homebrew, formulae, casks, Go tools, and App Store apps from `Brewfile`.
+2. `scripts/lfs.sh` enables Git LFS for this repo and pulls binary assets.
+3. `scripts/submodules.sh` initializes git submodules such as `.config/nvim`.
+4. `scripts/bootstrap.sh` links dotfiles into `$HOME` and backs up existing files to `~/.dotfiles-backup/<timestamp>`.
+5. `scripts/tmux.sh` installs or updates TPM and tmux plugins.
+6. `scripts/mise.sh` trusts the repo-local mise config and installs configured tool versions.
+7. `scripts/macos.sh` applies macOS settings, Dock layout, power settings, firewall, default shell, default browser, and login LaunchAgents.
 
 ## Run Steps Separately
 
 Install or update Homebrew packages:
 
 ```sh
-./brew.sh
+./scripts/brew.sh
 ```
 
 Retry App Store apps after signing in:
 
 ```sh
-./brew.sh
+./scripts/brew.sh
+```
+
+Pull Git LFS assets:
+
+```sh
+./scripts/lfs.sh
 ```
 
 Retry git submodules after GitHub SSH is ready:
 
 ```sh
-./submodules.sh
+./scripts/submodules.sh
 ```
 
 Relink dotfiles:
 
 ```sh
-./bootstrap.sh
+./scripts/bootstrap.sh
+```
+
+Install or update tmux plugins:
+
+```sh
+./scripts/tmux.sh
 ```
 
 Install mise tools:
 
 ```sh
-./mise.sh
+./scripts/mise.sh
 ```
 
 Reapply macOS settings:
 
 ```sh
-./.macos
+./scripts/macos.sh
 ```
 
 ## Verification Commands
@@ -135,8 +151,8 @@ Reapply macOS settings:
 Check shell script syntax:
 
 ```sh
-bash -n setup.sh brew.sh bootstrap.sh .macos mise.sh submodules.sh
-shellcheck setup.sh brew.sh bootstrap.sh .macos mise.sh submodules.sh
+bash -n setup.sh scripts/*.sh
+shellcheck setup.sh scripts/*.sh
 ```
 
 Check fish config syntax:
@@ -166,10 +182,16 @@ Check what Homebrew still needs to install:
 brew bundle check --file Brewfile --verbose
 ```
 
+Check Git LFS assets:
+
+```sh
+git lfs ls-files
+```
+
 Check mise tools:
 
 ```sh
-mise install --dry-run --cd ~/dev/dotfiles
+mise install --dry-run --cd ~/dotfiles
 ```
 
 Check git submodules:
@@ -177,6 +199,17 @@ Check git submodules:
 ```sh
 git submodule status --recursive
 ```
+
+## Appearance Assets
+
+macOS icons and wallpapers live here:
+
+```sh
+appearance/icons
+appearance/wallpapers
+```
+
+These binary assets are tracked with Git LFS.
 
 ## Local Files Not Tracked
 
@@ -196,6 +229,7 @@ Restore `.gitconfig` and `.wakatime` manually from your private backup if you ne
 - Goodnotes is intentionally excluded from `mas`.
 - Mac App Store installs are best-effort. If App Store sign-in is missing, setup continues and prints a rerun hint.
 - Git submodules are best-effort. If GitHub SSH access is not ready yet, setup continues and skips linking an empty Neovim config.
+- Git LFS assets are pulled after Homebrew installs `git-lfs`, which helps fresh clones made before Git LFS was installed.
 - Fish universal variables are intentionally not tracked. Runtime PATH is generated from `config.fish`.
 - App-specific preferences for AltTab, Raycast, Rectangle, Mos, OrbStack, Shottr, Barbee, RunCat, CommandShift, and BetterDisplay are not copied.
 - CommandShift is added as a login item when `/Applications/CommandShift.app` exists, but it is not installed by Brew because there is no matching cask in the current Homebrew index.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 brewfile="${BREWFILE:-$repo_dir/Brewfile}"
 
 install_xcode_tools() {
@@ -48,7 +48,7 @@ install_mas_apps() {
 
   local installed_ids
   if ! installed_ids="$(mas list 2>/dev/null | awk '{print $1}')"; then
-    echo "Skipping Mac App Store apps: sign in to the App Store, then rerun ./brew.sh."
+    echo "Skipping Mac App Store apps: sign in to the App Store, then rerun ./scripts/brew.sh."
     return
   fi
 
