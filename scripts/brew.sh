@@ -20,8 +20,9 @@ install_homebrew() {
     return
   fi
 
-  echo "Installing Homebrew."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  echo "Homebrew is not installed. Review and run the official installer manually, then rerun ./setup.sh:"
+  echo "/bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
+  exit 1
 }
 
 load_homebrew() {

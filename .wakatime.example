@@ -1,9 +1,9 @@
 [settings]
 api_url = source..
 api_key= key..
-no_ssl_verify = true
+no_ssl_verify = false
 debug=false
-hidefilenames = false
+hidefilenames = true
 ignore =
     neo-tree
     NvimTree

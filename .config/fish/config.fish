@@ -98,5 +98,7 @@ end
 # =================
 # DEVELOPMENT TOOLS
 # =================
-# OrbStack integration
-test -f ~/.orbstack/shell/init2.fish; and source ~/.orbstack/shell/init2.fish
+# OrbStack shell integration is opt-in because it sources code on every shell start.
+if set -q ENABLE_ORBSTACK_SHELL_INTEGRATION; and test "$ENABLE_ORBSTACK_SHELL_INTEGRATION" = 1; and test -f ~/.orbstack/shell/init2.fish
+    source ~/.orbstack/shell/init2.fish
+end

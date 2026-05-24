@@ -11,6 +11,13 @@ function __apply_theme --description "Apply fish theme by mode"
         set mode $__theme_mode
     end
 
+    switch $mode
+        case light dark
+        case '*'
+            echo "Unknown theme: $mode"
+            return 1
+    end
+
     set -l theme_file ~/.config/fish/themes/$mode.fish
 
     if not test -f "$theme_file"

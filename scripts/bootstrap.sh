@@ -61,10 +61,19 @@ dotfiles=(
   ".config/ghostty"
   ".config/git"
   ".config/mise"
-  ".config/opencode"
 )
 
 for rel in "${dotfiles[@]}"; do
+  link_path "$rel"
+done
+
+ensure_directory ".config/opencode"
+opencode_paths=(
+  ".config/opencode/opencode.json"
+  ".config/opencode/tui.json"
+)
+
+for rel in "${opencode_paths[@]}"; do
   link_path "$rel"
 done
 
