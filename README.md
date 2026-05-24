@@ -6,8 +6,6 @@
 \__,_/\____/\__/_/ /_/_/\___/____/
 ```
 
-# dotfiles
-
 Personal macOS dotfiles and setup scripts.
 
 ## Fresh install
