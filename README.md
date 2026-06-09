@@ -8,32 +8,6 @@
 
 Personal macOS dotfiles and setup scripts.
 
-## Fresh install
-
-```sh
-xcode-select --install
-```
-
-Set up GitHub SSH, then clone:
-
-```sh
-cd
-git clone git@github.com:wyosa/dotfiles.git
-cd dotfiles
-```
-
-Install Homebrew manually if `brew` is missing:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-Run setup:
-
-```sh
-./setup.sh
-```
-
 ## Scripts
 
 ```sh
@@ -58,32 +32,30 @@ Login items are also opt-in:
 ENABLE_LOGIN_ITEMS=1 ./scripts/macos.sh
 ```
 
-## Checks
+## Fresh install
 
 ```sh
-bash -n setup.sh scripts/*.sh
-shellcheck setup.sh scripts/*.sh
-fish -n .config/fish/config.fish .config/fish/conf.d/theme.fish
-jq empty .config/opencode/opencode.json .config/opencode/tui.json
-brew bundle check --file Brewfile --verbose
-npm --prefix .config/opencode audit --package-lock-only --omit=dev
-git submodule status --recursive
-git status --short --ignored
-git ls-files --others --ignored --exclude-standard
-find . -path ./.git -prune -o -type f -perm -111 -print
+xcode-select --install
 ```
 
-## Local files
-
-Ignored because they are machine-local or may contain secrets:
+Set up GitHub SSH, then clone:
 
 ```sh
-.gitconfig
-.wakatime
-.config/fish/fish_variables
-.config/opencode/node_modules
-.config/opencode/package.json
-.config/opencode/package-lock.json
+cd
+git clone git@github.com:wyosa/dotfiles.git
+cd dotfiles
+```
+
+Install Homebrew manually if `brew` is missing:
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Run setup:
+
+```sh
+./setup.sh
 ```
 
 Notes:
