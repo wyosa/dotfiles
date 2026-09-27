@@ -1,3 +1,5 @@
+# Neovim is a separate repository. Setup preserves its local changes.
+
 [submodule ".config/nvim"]
     path = .config/nvim
     url = git@github.com:wyosa/nvim.git
