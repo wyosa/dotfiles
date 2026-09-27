@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Raycast: shortcut, window appearance and menu bar icon. -->
+<!-- Merge only these keys; preserve the application's other preferences. -->
+<dict>
+
+	<!-- Raycast shortcut in the application's own format. -->
+	<key>raycastGlobalHotkey</key>
+	<string>Command-49</string>
+
+	<!-- Compact Raycast window. -->
+	<key>raycastPreferredWindowMode</key>
+	<string>compact</string>
+
+	<!-- Follow the system appearance. -->
+	<key>raycastShouldFollowSystemAppearance</key>
+	<true/>
+	<key>showFavoritesInCompactMode</key>
+	<false/>
+	<key>useHyperKeyIcon</key>
+	<false/>
+</dict>
+</plist>

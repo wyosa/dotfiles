@@ -1,103 +1,148 @@
+# Packages installed by ./setup.sh.
+
+# CommandShift has its own installer: scripts/commandshift.sh.
+# ChatGPT is the current desktop cask; codex is the separate CLI.
+# BetterMouse, Blender, UTM, VS Code and Postman are excluded.
+
+# Additional Homebrew taps
 tap "go-task/tap"
 tap "oven-sh/bun"
 
-# Formulae intentionally track the current top-level Homebrew leaves.
-# Transitive dependencies from `brew bundle dump` are not listed separately.
+# Shells, terminal and editor
+brew "fish"
+brew "zsh"
+brew "tmux"
+brew "sheldon"
+brew "neovim"
+
+# Search, files and system information
 brew "bat"
 brew "btop"
-brew "cmake"
-brew "delve"
-brew "docker"
-brew "docker-compose"
-brew "dockutil"
-brew "duti"
+brew "eza"
 brew "fd"
-brew "ffmpeg"
 brew "findutils"
-brew "fish"
 brew "fzf"
-brew "git"
-brew "git-lfs"
-brew "go"
-brew "golang-migrate"
-brew "golangci-lint"
 brew "grep"
-brew "jq"
-brew "kubernetes-cli"
-brew "lazygit"
-brew "make"
-brew "markdownlint-cli"
-brew "markdownlint-cli2"
-brew "mas"
-brew "mise"
-brew "mockery"
-brew "neovim"
-brew "nmap"
-brew "opencode"
-brew "pipx"
-brew "playwright-cli"
-brew "prettier"
-brew "protobuf"
 brew "psgrep"
-brew "pyenv-virtualenv"
 brew "rename"
 brew "ripgrep"
-brew "ruff"
-brew "rustup-init"
-brew "shellcheck"
-brew "sheldon"
-brew "ssh-copy-id"
-brew "stylua"
-brew "tailscale"
-brew "thefuck"
-brew "tldr"
-brew "tmux"
+brew "tlrc" # Provides the tldr command; the old tldr formula is disabled.
 brew "tokei"
 brew "trash"
 brew "tree"
-brew "tree-sitter-cli"
-brew "unar"
-brew "unzip"
+
+# Git and repository access
+brew "gh"
+brew "git"
+brew "git-lfs"
+brew "lazygit"
+brew "ssh-copy-id"
+
+# Languages, runtimes and build tools
+brew "cmake"
+brew "go"
+brew "make"
+brew "mise"
+brew "node"
+brew "pipx"
+brew "pyenv-virtualenv"
+brew "rustup"
 brew "uv"
-brew "wget"
-brew "xclip"
-brew "zsh"
-brew "go-task/tap/go-task"
 brew "oven-sh/bun/bun"
 
-# Current casks plus applications found on this Mac that are available via Brew.
-cask "alt-tab"
-cask "appcleaner"
-cask "betterdisplay"
-cask "bitwarden"
+# Go and project tasks
+brew "delve"
+brew "golang-migrate"
+brew "golangci-lint"
+brew "mockery"
+brew "protobuf"
+cask "go-task/tap/go-task" # The official tap distributes Task as a cask.
+
+# Containers and Kubernetes
+brew "docker"
+brew "docker-compose"
+brew "kubernetes-cli"
+brew "lazydocker"
+
+# Formatting, code analysis and development tools
+brew "jq"
+brew "markdownlint-cli"
+brew "markdownlint-cli2"
+brew "opencode"
+brew "playwright-cli"
+brew "prettier"
+brew "ruff"
+brew "shellcheck"
+brew "stylua"
+brew "tree-sitter-cli"
+
+# Networking, archives and media
+brew "curl"
+brew "ffmpeg"
+brew "nmap"
+brew "unar"
+brew "unzip"
+brew "wget"
+
+# System configuration and supporting CLI tools
+brew "dockutil"
+brew "duti"
+brew "mas"
+brew "thefuck"
+brew "xclip"
+
+# Browsers and communication
 cask "brave-browser"
-cask "chatgpt"
-cask "codex"
+cask "google-chrome"
 cask "discord"
+cask "telegram"
+
+# Development, design and local networking
+cask "bruno"
+cask "codex"
 cask "figma"
+cask "ghostty"
+cask "opencode-desktop"
+cask "orbstack"
+cask "tableplus"
+cask "tailscale-app"
+
+# AI applications
+cask "chatgpt"
+cask "superwhisper"
+
+# Passwords, protection and maintenance
+cask "appcleaner"
+cask "bitwarden"
+cask "latest"
+cask "lulu"
+
+# Windows, mouse and application launchers
+cask "alt-tab"
+cask "betterdisplay"
+cask "mos"
+cask "raycast"
+cask "rectangle"
+cask "shottr"
+
+# Notes and media
+cask "obs"
+cask "obsidian"
+# qBittorrent is installed manually: Homebrew disabled its cask (Gatekeeper).
+cask "spotify"
+cask "spotmenu"
+cask "vlc"
+
+# Fonts; Ghostty uses JetBrainsMono Nerd Font Mono
 cask "font-cascadia-code"
 cask "font-fira-code"
 cask "font-fira-code-nerd-font"
 cask "font-jetbrains-mono"
+cask "font-jetbrains-mono-nerd-font"
 cask "font-monaspace"
-cask "ghostty"
-cask "latest"
-cask "mos"
-cask "obs"
-cask "obsidian"
-cask "orbstack"
-cask "postman"
-cask "qbittorrent"
-cask "raycast"
-cask "rectangle"
-cask "shottr"
-cask "superwhisper"
-cask "tableplus"
-cask "telegram"
-cask "vlc"
 
-# App Store apps. Goodnotes is intentionally excluded.
+# App Store; requires an Apple Account sign-in
 mas "Barbee", id: 1548711022
 mas "DigiDoc4", id: 1370791134
 mas "Flow", id: 1423210932
-mas "RunCat", id: 1429033973
+mas "RunCat Neo", id: 6757801838 # Requires macOS 26 or newer.

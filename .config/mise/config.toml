@@ -1,2 +1,4 @@
+# mise tool versions. Run ./setup.sh mise; Homebrew installs mise itself.
+
 [tools]
 node = "25"

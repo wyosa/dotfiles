@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- AltTab: switcher appearance and activation shortcut. -->
+<!-- Merge only these keys; preserve the application's other preferences. -->
+<!-- data blocks contain Base64 application data; edit them through the app's interface. -->
+<dict>
+	<key>alignThumbnails</key>
+	<string>1</string>
+
+	<!-- AltTab size code, preserved from the application. -->
+	<key>appearanceSize</key>
+	<string>0</string>
+
+	<!-- AltTab theme code, preserved from the application. -->
+	<key>appearanceTheme</key>
+	<string>0</string>
+	<key>fadeOutAnimation</key>
+	<string>true</string>
+	<key>hideAppBadges</key>
+	<string>false</string>
+	<key>hideColoredCircles</key>
+	<string>true</string>
+	<key>hideSpaceNumberLabels</key>
+	<string>true</string>
+	<key>hideStatusIcons</key>
+	<string>true</string>
+
+	<!-- Hold key: Command. secureData contains the serialized shortcut. -->
+	<key>holdShortcut</key>
+	<dict>
+		<key>secureData</key>
+		<data>
+		YnBsaXN0MDDUAQIDBAUGBwpYJHZlcnNpb25ZJGFyY2hpdmVyVCR0b3BYJG9i
+		amVjdHMSAAGGoF8QD05TS2V5ZWRBcmNoaXZlctEICVRyb290gAGmCwwZGhsc
+		VSRudWxs1g0ODxAREhMUFRQXGF1tb2RpZmllckZsYWdzXxAbY2hhcmFjdGVy
+		c0lnbm9yaW5nTW9kaWZpZXJzViRjbGFzc1pjaGFyYWN0ZXJzV2tleUNvZGVX
+		dmVyc2lvboAEgACABYAAgAOAAlExEf//EgAQAADSHR4fIFokY2xhc3NuYW1l
+		WCRjbGFzc2VzWlNSU2hvcnRjdXSiHyFYTlNPYmplY3QACAARABoAJAApADIA
+		NwBJAEwAUQBTAFoAYABtAHsAmQCgAKsAswC7AL0AvwDBAMMAxQDHAMkAzADR
+		ANYA4QDqAPUA+AAAAAAAAAIBAAAAAAAAACIAAAAAAAAAAAAAAAAAAAEB
+		</data>
+		<key>string</key>
+		<string>⌘</string>
+	</dict>
+	<key>menubarIconShown</key>
+	<string>false</string>
+	<key>mouseHoverEnabled</key>
+	<string>true</string>
+	<key>previewFocusedWindow</key>
+	<string>false</string>
+	<key>shortcutCount</key>
+	<string>1</string>
+	<key>showMinimizedWindows</key>
+	<string>0</string>
+	<key>showWindowlessApps</key>
+	<string>1</string>
+	<key>titleTruncation</key>
+	<string>2</string>
+</dict>
+</plist>

@@ -1,0 +1,7 @@
+# Shared Git defaults. Keep your identity and machine-specific settings outside Git.
+[pull]
+    rebase = true
+
+[include]
+    # Resolved next to ~/.gitconfig, including when that file is a symlink.
+    path = .gitconfig.local

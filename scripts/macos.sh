@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
+# Application preferences, macOS settings, Dock and login agents.
+# ./setup.sh macos applies everything; settings and dock run individual parts.
+
 set -euo pipefail
+# shellcheck source=setup.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../setup.sh"
+load_homebrew || die "Install Homebrew first."
+[[ "$target_home" == "$HOME" ]] || die "macOS settings apply only to the current user."
+login_failed=0
 
 run_sudo=0
 skip_privileged=0
 privileged_path="/usr/bin:/bin:/usr/sbin:/sbin"
 
-if [[ "${SKIP_SUDO:-0}" != "1" ]]; then
-  /usr/bin/sudo -v
-  run_sudo=1
-else
-  skip_privileged=1
-fi
-
+# System commands use a fixed PATH and respect SKIP_SUDO=1.
 sudo_cmd() {
   if [[ "$skip_privileged" -eq 1 ]]; then
     echo "Skipping privileged command: $*"
@@ -43,9 +45,49 @@ homebrew_cmd() {
   return 1
 }
 
+# Merge only .config/macos/*.plist keys, preserving all other preferences.
+apply_app_preferences() {
+  python3 - "$repo_dir" <<'PREFERENCES'
+import plistlib
+import subprocess
+import tempfile
+from pathlib import Path
+import sys
+
+
+def merged_preferences(current, desired):
+    return {**current, **desired}
+
+
+def main():
+    repo = Path(sys.argv[1])
+    for path in sorted((repo / '.config/macos').glob('*.plist')):
+        desired = plistlib.loads(path.read_bytes())
+        domain = path.stem
+        result = subprocess.run(['/usr/bin/defaults', 'export', domain, '-'], capture_output=True)
+        current = plistlib.loads(result.stdout) if result.returncode == 0 else {}
+        merged = merged_preferences(current, desired)
+        if merged == current:
+            print('Already configured: ' + domain)
+            continue
+        # The temporary directory is private: existing preferences may contain secrets.
+        with tempfile.TemporaryDirectory(prefix='dotfiles-preferences-') as directory:
+            staged = Path(directory) / 'preferences.plist'
+            staged.write_bytes(plistlib.dumps(merged))
+            staged.chmod(0o600)
+            subprocess.run(['/usr/bin/defaults', 'import', domain, str(staged)], check=True)
+        print('Configured: ' + domain)
+
+
+if __name__ == '__main__':
+    main()
+PREFERENCES
+}
+
 set_macos_defaults() {
   echo "Applying personal macOS defaults."
 
+  # File extensions, scrolling, keyboard and region.
   write_global AppleShowAllExtensions -bool true
   write_global AppleShowScrollBars -string "WhenScrolling"
   write_global InitialKeyRepeat -int 15
@@ -54,6 +96,7 @@ set_macos_defaults() {
   write_global AppleLanguages -array "en-US" "ru-EE"
   write_global AppleLocale -string "en_US@rg=eezzzz"
 
+  # Finder: show hidden files and hide disks on the desktop.
   /usr/bin/defaults write com.apple.finder AppleShowAllFiles -bool true
   /usr/bin/defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
   /usr/bin/defaults write com.apple.finder NewWindowTarget -string "PfHm"
@@ -62,23 +105,28 @@ set_macos_defaults() {
   /usr/bin/defaults write com.apple.finder ShowMountedServersOnDesktop -bool false
   /usr/bin/defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false
 
+  # Dock: bottom, auto-hide and the icon size from the reference screenshot.
+  /usr/bin/defaults write com.apple.dock orientation -string bottom
   /usr/bin/defaults write com.apple.dock autohide -bool true
   /usr/bin/defaults write com.apple.dock mineffect -string "scale"
   /usr/bin/defaults write com.apple.dock minimize-to-application -bool true
   /usr/bin/defaults write com.apple.dock show-recents -bool false
-  /usr/bin/defaults write com.apple.dock tilesize -int 40
+  /usr/bin/defaults write com.apple.dock tilesize -int 42
   /usr/bin/defaults write com.apple.dock wvous-br-corner -int 14
 
+  # Disable built-in edge tiling; Rectangle handles window placement.
   /usr/bin/defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
   /usr/bin/defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
   /usr/bin/defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
   /usr/bin/defaults write com.apple.WindowManager EnableTilingOptionAccelerator -bool false
   /usr/bin/defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool false
 
+  # Menu bar clock.
   /usr/bin/defaults write com.apple.menuextra.clock ShowAMPM -bool true
   /usr/bin/defaults write com.apple.menuextra.clock ShowDate -bool false
   /usr/bin/defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
 
+  # ABC and Russian keyboard layouts, with ABC selected initially.
   /usr/bin/defaults write com.apple.HIToolbox AppleEnabledInputSources -array \
     '{ InputSourceKind = "Keyboard Layout"; "KeyboardLayout ID" = 252; "KeyboardLayout Name" = ABC; }' \
     '{ InputSourceKind = "Keyboard Layout"; "KeyboardLayout ID" = 19456; "KeyboardLayout Name" = Russian; }' \
@@ -90,11 +138,13 @@ set_macos_defaults() {
 set_power_defaults() {
   echo "Applying power and screen lock defaults."
 
+  # pmset timers are measured in minutes.
   sudo_cmd /usr/bin/pmset -a displaysleep 10
   sudo_cmd /usr/bin/pmset -a sleep 30
   sudo_cmd /usr/bin/pmset -a disksleep 10
   sudo_cmd /usr/bin/pmset -a powernap 0
 
+  # Require a password immediately after locking; start the screen saver after 300 seconds.
   /usr/bin/defaults write com.apple.screensaver askForPassword -int 1
   /usr/bin/defaults write com.apple.screensaver askForPasswordDelay -int 0
   /usr/bin/defaults -currentHost write com.apple.screensaver idleTime -int 300
@@ -117,9 +167,11 @@ set_default_browser() {
   local duti_path
 
   if duti_path="$(homebrew_cmd duti)"; then
-    "$duti_path" -s com.brave.Browser http || true
-    "$duti_path" -s com.brave.Browser https || true
-    "$duti_path" -s com.brave.Browser public.html all || true
+    if ! "$duti_path" -s com.brave.Browser http ||
+      ! "$duti_path" -s com.brave.Browser https ||
+      ! "$duti_path" -s com.brave.Browser public.html all; then
+      echo "Manual action: select Brave as the default browser in System Settings."
+    fi
     return
   fi
 
@@ -129,12 +181,12 @@ set_default_browser() {
 }
 
 set_shell() {
-  local fish_path="/opt/homebrew/bin/fish"
+  local fish_path
+  fish_path="$(command -v fish)"
   local current_shell
 
   if [[ ! -x "$fish_path" ]]; then
-    echo "Skipping default shell: $fish_path is not installed."
-    return
+    die "fish is not installed."
   fi
 
   if ! /usr/bin/grep -Fxq "$fish_path" /etc/shells; then
@@ -172,52 +224,58 @@ verify_app_identity() {
   fi
 }
 
-reset_dock() {
-  local dockutil_path
+# Check every application before removing any existing Dock icons.
+reset_dock() (
+  require_command dockutil
 
-  if ! dockutil_path="$(homebrew_cmd dockutil)"; then
-    echo "Skipping Dock layout: dockutil is not installed."
-    return
-  fi
+  apps=()
+  while IFS= read -r app; do
+    [[ -z "$app" || "$app" == \#* ]] && continue
+    [[ -d "$app" ]] || die "Dock left unchanged: install the missing app first: $app"
+    apps+=("$app")
+  done <"$repo_dir/.config/macos/dock.txt"
+  [[ "${#apps[@]}" -gt 0 ]] || die 'The Dock manifest is empty.'
+  [[ "$target_home" == "$HOME" ]] || die "Dock settings apply only to the current user."
 
-  echo "Applying minimal Dock layout."
-  "$dockutil_path" --remove all --no-restart >/dev/null 2>&1 || true
-
-  local apps=(
-    "/Applications/Brave Browser.app"
-    "/Applications/Telegram.app"
-    "/Applications/Discord.app"
-    "/Applications/Obsidian.app"
-    "/Applications/Codex.app"
-    "/Applications/Postman.app"
-    "/Applications/TablePlus.app"
-    "/Applications/Ghostty.app"
-  )
-
-  local app
+  # Back up the Dock and restore it if adding icons fails.
+  backup_dir="$target_home/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)-dock"
+  mkdir -p "$backup_dir"
+  /usr/bin/defaults export com.apple.dock "$backup_dir/com.apple.dock.plist"
+  # shellcheck disable=SC2329 # Invoked by the ERR trap below.
+  restore_on_error() {
+    /usr/bin/defaults import com.apple.dock "$backup_dir/com.apple.dock.plist"
+    /usr/bin/killall Dock >/dev/null 2>&1 || true
+    echo 'Dock update failed; restored its previous configuration.' >&2
+  }
+  trap restore_on_error ERR
+  dockutil --remove all --no-restart
   for app in "${apps[@]}"; do
-    if [[ -d "$app" ]]; then
-      "$dockutil_path" --add "$app" --no-restart >/dev/null
-    else
-      echo "Dock app is not installed yet: $app"
-    fi
+    dockutil --add "$app" --no-restart
   done
-}
+  /usr/bin/defaults write com.apple.dock show-recents -bool false
+  /usr/bin/defaults write com.apple.dock tilesize -int 42
+  /usr/bin/killall Dock >/dev/null 2>&1 || true
+  trap - ERR
+  echo 'Dock now matches .config/macos/dock.txt.'
+)
 
+# Each LaunchAgent opens one verified application at login.
 add_launch_agent() {
   local slug="$1"
   local path="$2"
   local expected_bundle="$3"
   local expected_team="$4"
   local label="dev.dotfiles.login.$slug"
-  local plist="$HOME/Library/LaunchAgents/$label.plist"
+  local plist="$target_home/Library/LaunchAgents/$label.plist"
 
   if [[ ! -d "$path" ]]; then
-    echo "Login item skipped, app missing: $path"
+    echo "Login item missing: $path" >&2
+    login_failed=1
     return
   fi
 
   if ! verify_app_identity "$path" "$expected_bundle" "$expected_team"; then
+    login_failed=1
     return
   fi
 
@@ -241,17 +299,26 @@ add_launch_agent() {
 </plist>
 PLIST
 
-  /bin/launchctl enable "gui/$(/usr/bin/id -u)/$label" >/dev/null 2>&1 || true
+  local domain
+  domain="gui/$(/usr/bin/id -u)"
+  /bin/launchctl enable "$domain/$label"
+  if ! /bin/launchctl print "$domain/$label" >/dev/null 2>&1; then
+    if ! /bin/launchctl bootstrap "$domain" "$plist"; then
+      echo "Failed to load login item: $label" >&2
+      login_failed=1
+    fi
+  fi
 }
 
 set_login_items() {
-  if [[ "${ENABLE_LOGIN_ITEMS:-0}" != "1" ]]; then
-    echo "Skipping login LaunchAgents: set ENABLE_LOGIN_ITEMS=1 to enable after reviewing installed apps."
+  if [[ "${ENABLE_LOGIN_ITEMS:-1}" != "1" ]]; then
+    echo "Login LaunchAgents disabled explicitly with ENABLE_LOGIN_ITEMS=0."
     return
   fi
 
   echo "Adding login LaunchAgents."
 
+  # Arguments: agent name, application path, bundle ID and developer Team ID.
   add_launch_agent "alt-tab" "/Applications/AltTab.app" "com.lwouis.alt-tab-macos" "QXD7GW8FHY"
   add_launch_agent "raycast" "/Applications/Raycast.app" "com.raycast.macos" "SY64MV22J9"
   add_launch_agent "rectangle" "/Applications/Rectangle.app" "com.knollsoft.Rectangle" "XSYZ3E4B7D"
@@ -259,9 +326,10 @@ set_login_items() {
   add_launch_agent "orbstack" "/Applications/OrbStack.app" "dev.kdrag0n.MacVirt" "HUAQ24HBR6"
   add_launch_agent "shottr" "/Applications/Shottr.app" "cc.ffitch.shottr" "2Y683PRQWN"
   add_launch_agent "barbee" "/Applications/Barbee.app" "com.HyperartFlow.Barbee" "9P895LY647"
-  add_launch_agent "runcat" "/Applications/RunCat.app" "com.kyome.RunCat" "VJ5N2X84K8"
+  add_launch_agent "runcat" "/Applications/RunCatNeo.app" "com.kyome.Neo.RunCat" "VJ5N2X84K8"
   add_launch_agent "commandshift" "/Applications/CommandShift.app" "vasybaran.loveFromUkraine.CommandShift" "R4X4GLC56D"
   add_launch_agent "betterdisplay" "/Applications/BetterDisplay.app" "pro.betterdisplay.BetterDisplay" "299YSU96J7"
+  [[ "$login_failed" -eq 0 ]] || die "Some login items failed. Resolve the errors and rerun scripts/macos.sh."
 }
 
 restart_affected_apps() {
@@ -270,13 +338,38 @@ restart_affected_apps() {
   /usr/bin/killall SystemUIServer >/dev/null 2>&1 || true
 }
 
-set_macos_defaults
-set_power_defaults
-set_security_defaults
-set_default_browser
-set_shell
-reset_dock
-set_login_items
-restart_affected_apps
+# The settings-only and dock-only commands do not require sudo.
+case "${1:-all}" in
+  settings)
+    apply_app_preferences
+    ;;
+  dock)
+    reset_dock
+    ;;
+  all)
+    if [[ "${SKIP_SUDO:-0}" != "1" ]]; then
+      /usr/bin/sudo -v
+      run_sudo=1
+    else
+      skip_privileged=1
+    fi
+    preferences_failed=0
+    if ! apply_app_preferences; then
+      preferences_failed=1
+    fi
+    set_macos_defaults
+    set_power_defaults
+    set_security_defaults
+    set_default_browser
+    set_shell
+    reset_dock
+    set_login_items
+    restart_affected_apps
 
-echo "macOS setup complete. Some changes may require logout or reboot."
+    [[ "$preferences_failed" -eq 0 ]] || die "Some application preferences failed to apply."
+    echo "macOS setup complete. Some changes may require logout or reboot."
+    ;;
+  *)
+    die 'Usage: scripts/macos.sh [all|settings|dock]'
+    ;;
+esac

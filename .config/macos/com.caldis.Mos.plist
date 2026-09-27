@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Mos: mouse scroll direction, smoothing and speed. -->
+<!-- Merge only these keys; preserve the application's other preferences. -->
+<!-- data blocks contain Base64 application data; edit them through the app's interface. -->
+<dict>
+	<key>allowlist</key>
+	<false/>
+	<key>applications</key>
+	<data>
+	W10=
+	</data>
+	<key>block</key>
+	<data>
+	eyJjb2RlIjo1NSwidHlwZSI6ImtleWJvYXJkIn0=
+	</data>
+	<key>buttonBindings</key>
+	<data>
+	W10=
+	</data>
+	<key>dash</key>
+	<data>
+	eyJjb2RlIjo1OCwidHlwZSI6ImtleWJvYXJkIn0=
+	</data>
+	<key>deadZone</key>
+	<real>1.0</real>
+
+	<!-- Duration in Mos units. -->
+	<key>duration</key>
+	<real>4.35</real>
+
+	<!-- Show or hide the Mos menu bar icon. -->
+	<key>hideStatusItem</key>
+	<false/>
+	<key>optionsExist</key>
+	<string>optionsExist</string>
+
+	<!-- Global scroll-direction switch. -->
+	<key>reverse</key>
+	<true/>
+
+	<!-- Horizontal scroll direction. -->
+	<key>reverseHorizontal</key>
+	<true/>
+
+	<!-- Vertical scroll direction. -->
+	<key>reverseVertical</key>
+	<true/>
+
+	<!-- Global smooth-scrolling switch. -->
+	<key>smooth</key>
+	<false/>
+	<key>smoothHorizontal</key>
+	<true/>
+	<key>smoothSimTrackpad</key>
+	<false/>
+	<key>smoothVertical</key>
+	<true/>
+
+	<!-- Scroll speed in Mos units. -->
+	<key>speed</key>
+	<real>2.7</real>
+
+	<!-- Scroll step in Mos units. -->
+	<key>step</key>
+	<real>18.0</real>
+	<key>toggle</key>
+	<data>
+	eyJjb2RlIjo1NiwidHlwZSI6ImtleWJvYXJkIn0=
+	</data>
+</dict>
+</plist>

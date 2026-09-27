@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Rectangle: shortcuts and window management behavior. -->
+<!-- Merge only these keys; preserve the application's other preferences. -->
+<dict>
+	<key>allowAnyShortcut</key>
+	<true/>
+	<key>alternateDefaultShortcuts</key>
+	<true/>
+
+	<!-- Hide the Rectangle menu bar icon. -->
+	<key>hideMenubarIcon</key>
+	<true/>
+
+	<!-- reflowTodo shortcut: Rectangle key code and modifier flags. -->
+	<key>reflowTodo</key>
+	<dict>
+		<key>keyCode</key>
+		<integer>45</integer>
+		<key>modifierFlags</key>
+		<integer>786432</integer>
+	</dict>
+	<key>subsequentExecutionMode</key>
+	<integer>1</integer>
+
+	<!-- toggleTodo shortcut: Rectangle key code and modifier flags. -->
+	<key>toggleTodo</key>
+	<dict>
+		<key>keyCode</key>
+		<integer>11</integer>
+		<key>modifierFlags</key>
+		<integer>786432</integer>
+	</dict>
+</dict>
+</plist>
