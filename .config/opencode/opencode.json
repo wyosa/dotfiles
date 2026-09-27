@@ -3,7 +3,11 @@
   "autoupdate": false,
   "model": "opencode/gpt-5.5",
   "small_model": "opencode/gpt-5-nano",
-  "instructions": ["AGENTS.md", "CONTRIBUTING.md"],
+  "instructions": [
+    "AGENTS.md",
+    "CONTRIBUTING.md"
+  ],
+
   "permission": {
     "read": {
       "*": "allow",
@@ -54,7 +58,9 @@
     "external_directory": "ask",
     "doom_loop": "ask"
   },
+
   "formatter": false,
+
   "mcp": {
     "context7": {
       "type": "remote",

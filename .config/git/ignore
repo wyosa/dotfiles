@@ -1,2 +1,4 @@
+# Global Git ignore patterns for all repositories.
+
 **/.claude/settings.local.json
 .DS_Store

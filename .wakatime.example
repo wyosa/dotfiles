@@ -1,9 +1,13 @@
+# Template for private ~/.wakatime.cfg: supply your server and API key.
+# setup.sh can copy a prepared private file from DOTFILES_WAKATIME_FILE.
 [settings]
 api_url = source..
-api_key= key..
+api_key = key..
 no_ssl_verify = false
-debug=false
+debug = false
 hidefilenames = true
+
+# Buffers excluded from time tracking.
 ignore =
     neo-tree
     NvimTree
