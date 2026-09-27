@@ -1,14 +1,25 @@
-# folder view configuration files
+# Machine-local folder view settings.
 .DS_Store
 Desktop.ini
 
-# machine-local state and secrets
+# Machine-specific state and personal data.
 .config/fish/fish_variables
-.gitconfig
+.gitconfig.local
 .wakatime
 
-# opencode files
+# Generated OpenCode dependencies.
 node_modules
 package-lock.json
 bun.lock
 package.json
+
+# Private backups and recovery files.
+.wakatime.cfg
+*.dmg
+*.sparseimage
+*.age
+private/
+
+# Python cache files.
+__pycache__/
+*.pyc
