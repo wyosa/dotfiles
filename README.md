@@ -16,7 +16,7 @@ On a clean Mac, finish `xcode-select --install`, restore your SSH access to GitH
 and sign in to the App Store. Then:
 
 ```sh
-git clone git@github.com:wyosa/dotfiles.git "$HOME/.dotfiles"
+git clone git@github.com:wyosa/.dotfiles.git "$HOME/.dotfiles"
 cd "$HOME/.dotfiles"
 ./setup.sh
 ```
