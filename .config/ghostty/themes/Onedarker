@@ -1,0 +1,28 @@
+# Onedarker — port of alphatechnolog/onedarker.nvim
+# https://github.com/alphatechnolog/onedarker.nvim
+# Palette revision: 12141dbb59cfa8fbad53e6b8820d85d37c248f4b
+# Main colors, cursor and selection.
+background = #1C1F26
+foreground = #abb2bf
+cursor-color = #AEAFAD
+cursor-text = #515052
+selection-background = #264F78
+selection-foreground = #abb2bf
+
+# ANSI colors: 0-7 standard, 8-15 bright.
+palette = 0=#1C1F26
+palette = 1=#e06c75
+palette = 2=#98C379
+palette = 3=#E5C07B
+palette = 4=#61AFEF
+palette = 5=#C678DD
+palette = 6=#56B6C2
+palette = 7=#abb2bf
+palette = 8=#5c6370
+palette = 9=#e06c75
+palette = 10=#98C379
+palette = 11=#E5C07B
+palette = 12=#61AFEF
+palette = 13=#C678DD
+palette = 14=#56B6C2
+palette = 15=#BBBBBB

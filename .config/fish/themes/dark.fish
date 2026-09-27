@@ -1,14 +1,16 @@
+# Dark fish palette. Select it with theme dark.
+
 set -g fish_color_normal normal
 
-# Commands / keywords
+# Commands and keywords
 set -g fish_color_command normal
 set -g fish_color_keyword normal
 
-# Arguments / options
+# Arguments and options
 set -g fish_color_param normal
 set -g fish_color_option normal
 
-# Operators / redirections / escapes
+# Operators, redirections and escapes
 set -g fish_color_operator normal
 set -g fish_color_redirection normal
 set -g fish_color_escape normal
@@ -26,11 +28,11 @@ set -g fish_color_cwd normal
 set -g fish_color_cwd_root ff5f5f
 set -g fish_color_valid_path --underline
 
-# Selection / search highlight
+# Selection and search matches
 set -g fish_color_search_match --background=3a3a3a --bold
 set -g fish_color_selection --background=3a3a3a --bold
 
-# Pager
+# Completion pager
 set -g fish_pager_color_completion normal
 set -g fish_pager_color_description 7a7a7a
 set -g fish_pager_color_prefix normal --bold --underline

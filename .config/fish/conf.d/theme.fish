@@ -1,4 +1,5 @@
-# ~/.config/fish/conf.d/theme.fish
+# Switch the fish palette with theme light, theme dark or theme toggle.
+# Save the selection in the universal variable __theme_mode.
 
 if not set -q __theme_mode
     set -U __theme_mode dark
@@ -56,5 +57,5 @@ function theme --description "Switch fish theme"
     end
 end
 
-# Apply saved theme on shell start
+# Apply the saved selection when the shell starts.
 __apply_theme $__theme_mode

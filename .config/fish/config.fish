@@ -1,24 +1,20 @@
-# ==================
-# FISH
-# ==================
+# fish: prompt, PATH and language tool integrations.
+# Disable the startup greeting.
 set -g fish_greeting
 
-
-# ==================
-# PROMPT
-# ==================
+# Prompt: Python environment, current directory and Git branch.
 function fish_prompt
-    # Colors
+    # Prompt color.
     set -l normal (set_color normal)
 
-    # Virtual environment info
+    # Active Python environment.
     set -l venv_info ""
     if test -n "$VIRTUAL_ENV"
         set -l venv_name (basename "$VIRTUAL_ENV")
         set venv_info "($venv_name) "
     end
 
-    # Current directory with shortening
+    # Shortened current directory.
     set -l pwd_info ""
     set -l current_dir (pwd)
 
@@ -36,7 +32,7 @@ function fish_prompt
         end
     end
 
-    # Git branch info
+    # Git branch, when the current directory belongs to a repository.
     set -l git_branch ""
     if git rev-parse --git-dir >/dev/null 2>&1
         set git_branch (git branch --show-current 2>/dev/null)
@@ -48,11 +44,7 @@ function fish_prompt
     echo -n "$normal$venv_info$pwd_info$git_branch ) "
 end
 
-
-
-# ==================
-# PATH CONFIGURATION
-# ==================
+# PATH is searched from left to right; directory order defines command priority.
 set -gx PYENV_ROOT $HOME/.pyenv
 
 set -gx PATH \
@@ -60,6 +52,8 @@ set -gx PATH \
     $HOME/.bun/bin \
     /opt/homebrew/bin \
     /opt/homebrew/sbin \
+    /opt/homebrew/opt/rustup/bin \
+    /usr/local/opt/rustup/bin \
     $HOME/go/bin \
     $HOME/.local/bin/nvim/bin \
     $HOME/.local/bin \
@@ -78,10 +72,7 @@ if command -q mise
     mise activate fish | source
 end
 
-
-# ==================
-# PYTHON ENVIRONMENT
-# ==================
+# Initialize pyenv only in interactive shells.
 if command -q pyenv
     status --is-interactive; and pyenv init --path | source
     status --is-interactive; and pyenv init - | source
@@ -89,16 +80,8 @@ if command -q pyenv
     alias brew="env PATH=(string replace (pyenv root)/shims '' \"$PATH\") brew"
 end
 
-
-# ==================
-# ALIASES
-# ==================
-
-
-# =================
-# DEVELOPMENT TOOLS
-# =================
-# OrbStack shell integration is opt-in because it sources code on every shell start.
+# Optional integrations.
+# Enable OrbStack integration with ENABLE_ORBSTACK_SHELL_INTEGRATION=1.
 if set -q ENABLE_ORBSTACK_SHELL_INTEGRATION; and test "$ENABLE_ORBSTACK_SHELL_INTEGRATION" = 1; and test -f ~/.orbstack/shell/init2.fish
     source ~/.orbstack/shell/init2.fish
 end
