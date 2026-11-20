@@ -1,6 +1,6 @@
 # Everything installed from Homebrew and the App Store. chezmoi runs `brew bundle` when this changes.
 # Not here: runtimes and Go/npm tools (home/dot_config/mise/config.toml), CommandShift (no cask),
-# docker/compose/kubectl (shipped by OrbStack), and the manual installs listed in README.md.
+# docker/compose/kubectl (shipped by OrbStack), and the manual installs listed in MANUAL.md.
 
 tap "go-task/tap"
 
