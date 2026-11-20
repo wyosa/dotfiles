@@ -94,7 +94,6 @@ dock=(
   "/Applications/Brave Browser.app"
   /Applications/Discord.app
   /Applications/Telegram.app
-  /Applications/ChatGPT.app
   /Applications/OrbStack.app
   /Applications/TablePlus.app
   /Applications/Ghostty.app

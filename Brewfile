@@ -35,7 +35,6 @@ brew "tree"
 # Git and forges
 brew "gh"
 brew "git"
-brew "gitea-runner"
 brew "lazygit"
 brew "ssh-copy-id"
 brew "tea"
@@ -71,7 +70,6 @@ brew "sops"
 brew "jq"
 brew "markdownlint-cli"
 brew "markdownlint-cli2"
-brew "opencode"
 brew "playwright-cli"
 brew "prettier"
 brew "ruff"
@@ -96,21 +94,16 @@ brew "xclip"
 
 # Browsers and communication
 cask "brave-browser"
-cask "firefox"
 cask "google-chrome"
-cask "vivaldi"
 cask "discord"
 cask "telegram"
 
 # Development and design
 cask "bruno"
 cask "claude-code@latest"
-cask "codex"
 cask "figma"
 cask "ghostty"
-cask "opencode-desktop"
 cask "orbstack"
-cask "sourcetree"
 cask "tableplus"
 cask "tailscale-app"
 
@@ -119,13 +112,11 @@ cask "utm"
 cask "virtualbox"
 
 # AI
-cask "chatgpt"
 cask "superwhisper"
 
 # Passwords, protection and maintenance
 cask "appcleaner"
 cask "bitwarden"
-cask "latest"
 cask "lulu" # outbound firewall: blocks what is left of Apple telemetry (see MANUAL.md)
 
 # Windows, input and launchers
@@ -137,7 +128,6 @@ cask "rectangle"
 cask "shottr"
 
 # Notes, audio and media
-cask "blackhole-2ch"
 cask "obs"
 cask "obsidian"
 cask "spotify"
