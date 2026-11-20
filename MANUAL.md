@@ -1,9 +1,16 @@
-# Manual privacy steps
+# Manual steps
 
-What the scripts cannot do: System Settings toggles without a stable `defaults` key, LuLu rules,
-DNS, and SIP. Do these once on a new Mac, after `chezmoi apply`.
+What the scripts cannot do. Go through this once on a new Mac, after `chezmoi apply`.
 
-## Automated, for reference
+## After install
+
+- Install the apps that have no cask: qBittorrent (Homebrew disabled its cask), Orca,
+  Dolphin Anty, GeeLark.
+- Grant Accessibility, Input Monitoring and Screen Recording when apps ask.
+- Approve LuLu and Tailscale, turn on FileVault.
+- Log out and back in.
+
+## Privacy scripts, for reference
 
 | Script | Undo | Needs |
 | --- | --- | --- |
