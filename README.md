@@ -24,13 +24,21 @@ If a step fails, fix it and run `chezmoi apply` again. The rest is in [MANUAL.md
 
 ## Layout
 
-```
-Brewfile    apps and CLI tools
-home/       files linked into ~
-macos/      system settings and privacy
-shell/      telemetry opt-outs
-scripts/    pre-reset check
-```
+| Path | Contents |
+| --- | --- |
+| `Brewfile` | Every Homebrew formula, cask and App Store app |
+| `home/` | Files that land in `~`: `home/dot_config/fish` → `~/.config/fish` |
+| `home/dot_config/mise/config.toml` | Node, Bun, Go tools and global npm packages |
+| `home/.chezmoiexternal.toml` | Neovim config, cloned from its own repository |
+| `home/.chezmoiscripts/` | Re-run when the `Brewfile`, mise config, macOS or privacy scripts change |
+| `macos/setup.sh` | macOS defaults, app preferences, Dock, login items, wallpaper |
+| `macos/prefs/*.plist` | Keys merged into each app's preferences; other keys are kept |
+| `macos/defaults.sh` | Privacy: analytics, Siri, ad tracking, network lookups (undo: `defaults-revert.sh`) |
+| `macos/launchd-disable.sh` | Disables the services in `launchd-disable.list`, only with SIP off (undo: `launchd-disable-revert.sh`) |
+| `shell/telemetry.env` | Telemetry opt-out variables, loaded by zsh and fish |
+| `shell/telemetry-tools.sh` | Telemetry off in Homebrew, Go, npm, VS Code, Cursor (undo: `telemetry-tools-revert.sh`) |
+| `MANUAL.md` | Steps that cannot be scripted: apps without casks, permissions, System Settings, LuLu, DNS, SIP |
+| `scripts/pre-reset.sh` | Read-only report of what erasing this Mac would lose |
 
 ## Usage
 
