@@ -1,12 +1,12 @@
-# Packages installed by ./setup.sh.
+# Everything installed from Homebrew and the App Store. chezmoi runs `brew bundle` when this changes.
+# Not here: runtimes and Go/npm tools (home/dot_config/mise/config.toml), CommandShift (no cask),
+# docker/compose/kubectl (shipped by OrbStack), and the manual installs listed in README.md.
 
-# CommandShift has its own installer: scripts/commandshift.sh.
-# ChatGPT is the current desktop cask; codex is the separate CLI.
-# BetterMouse, Blender, UTM, VS Code and Postman are excluded.
-
-# Additional Homebrew taps
 tap "go-task/tap"
-tap "oven-sh/bun"
+
+# Dotfiles
+brew "chezmoi"
+brew "git-lfs"
 
 # Shells, terminal and editor
 brew "fish"
@@ -26,29 +26,31 @@ brew "grep"
 brew "psgrep"
 brew "rename"
 brew "ripgrep"
-brew "tlrc" # Provides the tldr command; the old tldr formula is disabled.
+brew "smartmontools"
+brew "tlrc" # the `tldr` command
 brew "tokei"
 brew "trash"
 brew "tree"
 
-# Git and repository access
+# Git and forges
 brew "gh"
 brew "git"
-brew "git-lfs"
+brew "gitea-runner"
 brew "lazygit"
 brew "ssh-copy-id"
+brew "tea"
 
-# Languages, runtimes and build tools
+# Languages and build tools (Node and Bun come from mise)
 brew "cmake"
 brew "go"
 brew "make"
 brew "mise"
-brew "node"
+brew "openjdk"
 brew "pipx"
-brew "pyenv-virtualenv"
+brew "poetry"
+brew "pyenv"
 brew "rustup"
 brew "uv"
-brew "oven-sh/bun/bun"
 
 # Go and project tasks
 brew "delve"
@@ -56,15 +58,16 @@ brew "golang-migrate"
 brew "golangci-lint"
 brew "mockery"
 brew "protobuf"
-cask "go-task/tap/go-task" # The official tap distributes Task as a cask.
+cask "go-task/tap/go-task"
 
-# Containers and Kubernetes
-brew "docker"
-brew "docker-compose"
-brew "kubernetes-cli"
+# Containers (docker, compose and kubectl come with OrbStack)
 brew "lazydocker"
 
-# Formatting, code analysis and development tools
+# Secrets
+brew "age"
+brew "sops"
+
+# Formatting, linting and dev tools
 brew "jq"
 brew "markdownlint-cli"
 brew "markdownlint-cli2"
@@ -84,7 +87,7 @@ brew "unar"
 brew "unzip"
 brew "wget"
 
-# System configuration and supporting CLI tools
+# Used by macos/setup.sh and other helpers
 brew "dockutil"
 brew "duti"
 brew "mas"
@@ -93,21 +96,30 @@ brew "xclip"
 
 # Browsers and communication
 cask "brave-browser"
+cask "firefox"
 cask "google-chrome"
+cask "vivaldi"
 cask "discord"
 cask "telegram"
 
-# Development, design and local networking
+# Development and design
 cask "bruno"
+cask "claude-code@latest"
 cask "codex"
 cask "figma"
 cask "ghostty"
 cask "opencode-desktop"
 cask "orbstack"
+cask "sourcetree"
 cask "tableplus"
 cask "tailscale-app"
 
-# AI applications
+# Virtual machines
+cask "crystalfetch"
+cask "utm"
+cask "virtualbox"
+
+# AI
 cask "chatgpt"
 cask "superwhisper"
 
@@ -115,9 +127,9 @@ cask "superwhisper"
 cask "appcleaner"
 cask "bitwarden"
 cask "latest"
-cask "lulu"
+cask "lulu" # outbound firewall: blocks what is left of Apple telemetry (see MANUAL.md)
 
-# Windows, mouse and application launchers
+# Windows, input and launchers
 cask "alt-tab"
 cask "betterdisplay"
 cask "mos"
@@ -125,15 +137,15 @@ cask "raycast"
 cask "rectangle"
 cask "shottr"
 
-# Notes and media
+# Notes, audio and media
+cask "blackhole-2ch"
 cask "obs"
 cask "obsidian"
-# qBittorrent is installed manually: Homebrew disabled its cask (Gatekeeper).
 cask "spotify"
 cask "spotmenu"
 cask "vlc"
 
-# Fonts; Ghostty uses JetBrainsMono Nerd Font Mono
+# Fonts (Ghostty uses JetBrainsMono Nerd Font Mono)
 cask "font-cascadia-code"
 cask "font-fira-code"
 cask "font-fira-code-nerd-font"
@@ -141,8 +153,9 @@ cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-monaspace"
 
-# App Store; requires an Apple Account sign-in
+# App Store (sign in to the App Store app first)
 mas "Barbee", id: 1548711022
 mas "DigiDoc4", id: 1370791134
 mas "Flow", id: 1423210932
-mas "RunCat Neo", id: 6757801838 # Requires macOS 26 or newer.
+mas "Numbers", id: 361304891
+mas "RunCat Neo", id: 6757801838

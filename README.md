@@ -6,141 +6,82 @@
 (_)__,_/\____/\__/_/ /_/_/\___/____/
 ```
 
-Personal configuration and a repeatable Mac setup for macOS 26 or newer. The repository belongs in
-`~/.dotfiles`; applications read their usual paths through symlinks.
-Run the installer as your normal user, without `sudo` before the script.
+Personal macOS setup, managed with [chezmoi](https://www.chezmoi.io). Configs in `home/` are
+symlinked into `~`, packages come from the `Brewfile`, and `macos/setup.sh` applies system settings.
 
-## Install
+## Layout
 
-On a clean Mac, finish `xcode-select --install`, restore your SSH access to GitHub,
-and sign in to the App Store. Then:
+| Path | Contents |
+| --- | --- |
+| `Brewfile` | Every Homebrew formula, cask and App Store app |
+| `home/` | Files that land in `~`: `home/dot_config/fish` → `~/.config/fish` |
+| `home/dot_config/mise/config.toml` | Node, Bun, Go tools and global npm packages |
+| `home/.chezmoiexternal.toml` | Neovim config, cloned from its own repository |
+| `home/.chezmoiscripts/` | Re-run when `Brewfile`, the mise config or `macos/` change |
+| `macos/setup.sh` | macOS defaults, app preferences, Dock, login items, wallpaper |
+| `macos/prefs/*.plist` | Keys merged into each app's preferences; other keys are kept |
+| `macos/defaults.sh` | Privacy: analytics, Siri, ad tracking, network lookups (undo: `defaults-revert.sh`) |
+| `macos/launchd-disable.sh` | Disables the services in `launchd-disable.list`, only with SIP off (undo: `launchd-disable-revert.sh`) |
+| `shell/telemetry.env` | Telemetry opt-out variables, loaded by zsh and fish |
+| `shell/telemetry-tools.sh` | Telemetry off in Homebrew, Go, npm, VS Code, Cursor (undo: `telemetry-tools-revert.sh`) |
+| `MANUAL.md` | Privacy steps that cannot be scripted: System Settings, LuLu, DNS, SIP |
+| `scripts/pre-reset.sh` | Read-only report of what erasing this Mac would lose |
 
-```sh
-git clone git@github.com:wyosa/.dotfiles.git "$HOME/.dotfiles"
-cd "$HOME/.dotfiles"
-./setup.sh
-```
+## New Mac
 
-Setup installs Homebrew packages, Git LFS wallpapers, the Neovim submodule, config
-links, tmux plugins, mise runtimes, Docker Compose, Rust stable and CommandShift.
-It then installs App Store apps, configures Git, applies macOS/app preferences,
-rebuilds the Dock and sets up login agents. Failed steps produce a nonzero exit
-status; fix the cause and rerun. Existing configs are backed up under
-`~/.dotfiles-backup`; local Neovim changes are preserved.
+1. Sign in to iCloud and the App Store, then run `xcode-select --install`.
+2. Restore `~/.ssh` and `~/.config/sops/age` from your private backup, then
+   `chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_ed25519`.
+3. Install Homebrew and apply everything:
 
-Running setup applies changes. Editing these files alone does not run the installer.
-Wallpapers in `appearance/wallpapers` are only downloaded and stored, never applied.
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   eval "$(/opt/homebrew/bin/brew shellenv)"
+   brew install chezmoi git-lfs && git lfs install
+   chezmoi init --apply --source ~/.dotfiles git@github.com:wyosa/.dotfiles.git
+   ```
 
-## Files to edit
+   chezmoi asks for your Git name and email once, links the configs and clones Neovim. It then runs
+   `brew bundle`, `mise install`, `macos/setup.sh` and the privacy scripts, which ask for your sudo
+   password. If a step fails, fix the cause and run `chezmoi apply` again. Steps that already
+   succeeded are skipped.
+4. Finish by hand:
+   - install the apps that have no cask: qBittorrent (Homebrew disabled its cask), Orca,
+     Dolphin Anty and GeeLark;
+   - grant Accessibility, Input Monitoring and Screen Recording when apps ask;
+   - approve LuLu and Tailscale, turn on FileVault;
+   - go through [MANUAL.md](MANUAL.md) for the privacy settings;
+   - log out and back in.
 
-- `Brewfile`: applications, CLI tools, fonts and App Store IDs. mise itself comes
-  from Homebrew; runtime versions are in `.config/mise/config.toml`.
-- `setup.sh`: installation order, symlinks and individual steps.
-- `scripts/macos.sh`: macOS settings, fish login shell and startup applications.
-  `.config/macos/*.plist` contains selected app preferences; other keys are retained.
-- `.config/macos/dock.txt`: Dock order from the reference screenshot. Finder and
-  Trash are supplied by macOS. Missing apps prevent changes; failed updates roll back.
-  `apps.json` lists app identities for checks and preference backups.
-- `.config/`, `.local/` and root dotfiles: the actual application configs.
-- `scripts/commandshift.sh`: CommandShift 1.07 from the official release, verified
-  by SHA-256, bundle identity and developer signature.
-- `scripts/check.py`: read-only installation checks.
-- `scripts/recovery.py`: optional encrypted backup and recovery commands.
+## Everyday use
 
-`~/.tmux.conf` links to `~/.dotfiles/.tmux.conf`, `~/.gitconfig` to
-`~/.dotfiles/.gitconfig`, and the managed `~/.config` paths work the same way.
-Git identity and machine-specific settings stay in **`~/.gitconfig.local`**, which
-is included by the shared Git config. Setup preserves an existing personal
-`.gitconfig` there before replacing it with a link. If both private files already
-exist, merge them before running `link`; setup will not guess which values to keep.
+| Task | How |
+| --- | --- |
+| Edit a config | Edit it in place: `~/.config/…` files are symlinks into this repository |
+| Track a new file | `chezmoi add ~/.config/foo/bar` |
+| Add a package | Add it to `Brewfile` or the mise config, then `chezmoi apply` |
+| Change a macOS setting | Edit `macos/setup.sh`, then `chezmoi apply` (or run the script directly) |
+| See what is out of sync | `chezmoi status`, `chezmoi diff` |
+| Update Neovim from its remote | `git -C ~/.config/nvim pull`, or `chezmoi apply --refresh-externals` |
 
-ChatGPT uses the current `chatgpt` cask and is explicitly updated, including
-self-updating releases. `codex` is the separate CLI. Tailscale uses `tailscale-app`;
-its CLI wrapper is `~/.local/bin/tailscale`. An older installed `tailscale` formula
-can still take precedence in PATH. BetterMouse, Blender, UTM, VS Code and Postman
-are excluded; setup does not uninstall existing applications.
+`~/.gitconfig` is rendered from `home/dot_gitconfig.tmpl`, so it is a regular file, not a symlink.
+Copy any manual changes into the template. Name and email are stored in
+`~/.config/chezmoi/chezmoi.toml`.
 
-Homebrew disabled the old `tldr` formula; `tlrc` supplies the same `tldr` command.
-The Task tap now publishes a cask, so its Brewfile entry uses `cask`.
-**qBittorrent requires manual installation**: its Homebrew cask is disabled because
-it fails Gatekeeper checks. Use the [official download page](https://www.qbittorrent.org/download)
-and review the macOS warning before installing. Setup does not bypass Gatekeeper;
-`check` continues to report a missing qBittorrent app until it is installed.
-
-RunCat Neo replaces the unavailable legacy RunCat App Store entry. It requires
-macOS 26 or newer. Purchased legacy runners cannot be transferred; keep a separate
-backup of the old app if you need them. See the [developer's migration notice](https://kyome.io/runcat/index.html?lang=en).
-
-## Individual commands
+## Before erasing this Mac
 
 ```sh
-./setup.sh --help
-./setup.sh brew                  # Homebrew packages and the latest ChatGPT
-./setup.sh mas                   # Retry App Store installs after signing in
-./setup.sh link                  # Connect configs, preserving replaced files
-./setup.sh identity              # Set missing private Git identity after linking
-./setup.sh macos                 # App/macOS preferences, Dock and login agents
-./setup.sh check                 # Inspect the Mac without applying settings
-./setup.sh check --before-reset  # Also check unpublished Git changes
+~/.dotfiles/scripts/pre-reset.sh
 ```
 
-Missing Git name/email are requested interactively; `DOTFILES_GIT_NAME` and
-`DOTFILES_GIT_EMAIL` support unattended setup. `DOTFILES_WAKATIME_FILE` points to a
-private file to restore as `~/.wakatime.cfg`. `INSTALL_WAILS=1 ./setup.sh tools`
-adds Wails 2.15.0. `ENABLE_LOGIN_ITEMS=0` skips startup agents; `SKIP_SUDO=1` skips
-privileged settings.
+The report covers:
 
-## Before erasing the Mac
+- uncommitted, unpushed and stashed work in this repository, `~/.config/nvim` and every
+  repository in `~/dev`;
+- Homebrew packages that are missing from the Brewfile;
+- configs edited outside chezmoi;
+- Docker volumes;
+- secrets and app data that must be copied by hand.
 
-1. Save the latest dotfiles **and** Neovim changes outside this Mac. A fresh clone
-   only contains committed and pushed files; the parent repository must reference
-   the pushed Neovim commit. The encrypted backup below also captures uncommitted
-   files, both Git repositories and local LFS objects.
-2. Close applications and export Raycast, LuLu rules, TablePlus connections, Bruno
-   collections, OBS scenes and any other important app data to
-   `~/Documents/dotfiles-exports`. Check cloud sync and export VM/container data.
-3. Create an encrypted backup on another drive, extract it, and inspect the result:
-
-```sh
-./setup.sh backup /Volumes/Backup/mac.sparseimage --size 64g --extra "$HOME/dev"
-./setup.sh extract /Volumes/Backup/mac.sparseimage --to "$HOME/RestoredMac"
-```
-
-Replace example paths with your own. Repeat `--extra` for projects, vaults, media
-and VM/database exports. The AES-256 image requests a password in the terminal;
-`--size` is its maximum growing size. Keep the password separately. Extraction
-checks SHA-256 hashes and produces **unencrypted private data**.
-
-This is a selected-file backup, not a full disk image. Review `HOME_PATHS` in
-`scripts/recovery.py`: it includes SSH, private Git settings and selected app data.
-Symlinks are preserved as links; targets outside the selected paths need their own
-backup. Keychain, licenses, VM disks and all other folders need separate protection.
-A Time Machine backup provides broader coverage. Confirm password-manager access,
-2FA recovery codes and any local-only passwords before erasing the disk.
-
-`check --before-reset` uses local upstream refs. Fetch both repositories first if
-using it to assess published changes. It also checks the current installation, so
-settings you intentionally have not applied can fail. **A passing check does not
-prove that an off-Mac backup exists or contains everything you need.**
-
-## Restore
-
-After installing Command Line Tools on the clean Mac, extract the image using an
-available copy of this repository, or open it in Finder and copy its `snapshot`
-folder into a private directory. For the extraction path above:
-
-```sh
-bash "$HOME/RestoredMac/repository/setup.sh" restore "$HOME/RestoredMac"
-cd "$HOME/.dotfiles"
-./setup.sh
-```
-
-Restore writes the repository to `~/.dotfiles`, then restores selected home files
-and app preferences. Previous files go into `~/.dotfiles-backup`. A failed copy
-restores that item, but the entire operation is not atomic. Move `extras/` contents
-back to their intended locations yourself. For a Finder copy, use the actual
-`snapshot` path instead of `~/RestoredMac`. Normal setup never runs backup/restore.
-
-Account sign-ins, App Store access, licenses, Accessibility/Input Monitoring,
-screen/microphone permissions, LuLu/Tailscale approval and FileVault remain
-interactive. Log in again after setup and check hotkeys and the default browser.
+Secrets such as `~/.ssh` and `~/.config/sops/age` are never stored in this repository. Copy them
+to an encrypted drive or a password manager yourself.

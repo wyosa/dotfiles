@@ -1,0 +1,2 @@
+# Telemetry opt-outs shared with zsh (fish understands `export NAME=value`).
+test -r {{ joinPath .chezmoi.workingTree "shell/telemetry.env" | quote }}; and source {{ joinPath .chezmoi.workingTree "shell/telemetry.env" | quote }}

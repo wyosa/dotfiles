@@ -1,0 +1,5 @@
+#!/bin/bash
+# macOS settings live in macos/setup.sh; this re-runs it whenever it or macos/prefs/ change.
+{{- $macos := joinPath .chezmoi.workingTree "macos" }}
+# hash: {{ output "sh" "-c" (printf "cat %q %q/prefs/*.plist | shasum" (joinPath $macos "setup.sh") $macos) | trim }}
+exec {{ joinPath $macos "setup.sh" | quote }}

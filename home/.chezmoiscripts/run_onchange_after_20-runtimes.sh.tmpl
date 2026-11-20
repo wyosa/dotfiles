@@ -1,0 +1,8 @@
+#!/bin/bash
+# Language runtimes and dev tools. Re-runs whenever the mise config changes.
+# mise: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+mise install --yes
+"$(brew --prefix rustup)/bin/rustup" default stable

@@ -1,0 +1,55 @@
+# Fonts and cell size
+font-family = "JetBrainsMono Nerd Font Mono"
+window-title-font-family = "Fira Code Medium"
+font-style = "Medium"
+font-feature = "feat"
+font-size = 14
+adjust-cell-width = "-7%"
+adjust-cell-height = "7%"
+
+# Theme, padding and window size
+theme = One Half Light
+window-theme = light
+window-padding-x = 6
+window-padding-y = 6
+window-padding-balance = true
+window-padding-color = background
+window-height = 40
+window-width = 170
+window-subtitle = working-directory
+
+# Mouse and shell integration
+mouse-hide-while-typing = true
+right-click-action = ignore
+shell-integration = detect
+gtk-tabs-location = hidden
+
+# Clipboard and links
+clipboard-trim-trailing-spaces = true
+link-previews = true
+
+# Notifications and bell
+desktop-notifications = false
+bell-features = false
+bell-audio-volume = 0
+
+# Window state persistence
+window-save-state = always
+config-default-files = true
+
+# macOS title bar, input and application icon
+macos-titlebar-style = transparent
+macos-secure-input-indication = true
+macos-auto-secure-input = true
+macos-option-as-alt = true
+macos-titlebar-proxy-icon = hidden
+macos-icon = custom-style
+macos-icon-frame = plastic
+macos-icon-ghost-color = #000000
+macos-icon-screen-color = #FFFFFF
+
+# Ghostty auto-updates
+auto-update = off
+
+# Forward terminfo and environment settings over SSH
+shell-integration-features = ssh-terminfo,ssh-env

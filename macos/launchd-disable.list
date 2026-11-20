@@ -1,0 +1,52 @@
+# launchd services disabled by launchd-disable.sh (only with SIP off).
+# Format: <domain> <label> # comment     domain: system (daemon) | gui (your user's agent)
+# Labels missing on the running macOS are skipped. Checked on macOS 26.7.
+# The denylist in launchd-disable.sh protects cloudd, secd, trustd, sharingd, etc. even if listed here.
+
+# ── Telemetry and diagnostics ────────────────────────────────────────────────
+system com.apple.analyticsd               # analytics collection and upload
+system com.apple.rtcreportingd            # real-time communication metrics
+system com.apple.SubmitDiagInfo           # diagnostic data upload
+system com.apple.audioanalyticsd          # audio usage analytics
+system com.apple.ecosystemanalyticsd      # cross-device analytics
+system com.apple.wifianalyticsd           # Wi-Fi analytics
+gui    com.apple.feedbackd                # Feedback Assistant data (a LaunchAgent on macOS 26)
+gui    com.apple.ReportCrash              # crash reports for your apps
+gui    com.apple.geoanalyticsd            # location analytics
+gui    com.apple.inputanalyticsd          # keyboard and input analytics
+gui    com.apple.parsec-fbf               # Spotlight/Siri suggestion feedback upload
+gui    com.apple.tipsd                    # Tips app content
+
+# ── Advertising and suggestions ──────────────────────────────────────────────
+gui    com.apple.ap.adprivacyd            # ad attribution
+gui    com.apple.ap.promotedcontentd      # promoted content / ads
+gui    com.apple.parsecd                  # Spotlight and Siri suggestions (network)
+gui    com.apple.suggestd                 # Siri suggestions from Mail, Messages, etc.
+
+# ── Siri and Apple Intelligence ──────────────────────────────────────────────
+gui    com.apple.assistantd               # Siri
+gui    com.apple.assistant_service        # Siri service
+gui    com.apple.assistant_cdmd           # Siri on-device language understanding
+gui    com.apple.Siri.agent               # Siri UI
+gui    com.apple.siriknowledged           # Siri knowledge store
+gui    com.apple.siriactionsd             # Siri actions and shortcuts suggestions
+gui    com.apple.siriinferenced           # Siri inference
+gui    com.apple.SiriTTSTrainingAgent     # Personal Voice training
+gui    com.apple.corespeechd              # "Hey Siri" and speech recognition (also Apple Dictation)
+gui    com.apple.generativeexperiencesd   # Apple Intelligence features
+gui    com.apple.intelligenceflowd        # Apple Intelligence
+gui    com.apple.intelligencecontextd     # Apple Intelligence context
+gui    com.apple.intelligenceplatformd    # Apple Intelligence platform
+system com.apple.modelmanagerd            # on-device AI model manager
+gui    com.apple.knowledge-agent          # knowledge store for Siri and suggestions
+gui    com.apple.knowledgeconstructiond   # knowledge graph construction
+gui    com.apple.biomesyncd               # Biome usage data sync
+
+# ── Photos and media analysis ────────────────────────────────────────────────
+gui    com.apple.photoanalysisd           # Photos scene and face analysis
+gui    com.apple.mediaanalysisd           # media analysis (Visual Look Up, Live Text)
+
+# ── Family and Game Center ───────────────────────────────────────────────────
+system com.apple.familycontrols           # Screen Time / parental controls
+gui    com.apple.familycircled            # Family Sharing
+gui    com.apple.gamed                    # Game Center

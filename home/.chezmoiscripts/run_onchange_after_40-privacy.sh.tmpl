@@ -1,0 +1,10 @@
+#!/bin/bash
+# Privacy: macOS defaults, launchd services (only with SIP off) and dev-tool telemetry.
+# Re-runs whenever one of these scripts or the launchd list changes.
+{{- $root := .chezmoi.workingTree }}
+# hash: {{ output "sh" "-c" (printf "cd %q && cat scripts/lib.sh macos/defaults.sh macos/launchd-disable.sh macos/launchd-disable.list shell/telemetry-tools.sh | shasum" $root) | trim }}
+set -euo pipefail
+cd {{ $root | quote }}
+macos/defaults.sh
+macos/launchd-disable.sh
+shell/telemetry-tools.sh

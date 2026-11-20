@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/tui.json",
+  "scroll_acceleration": {
+    "enabled": true
+  },
+  "diff_style": "auto",
+  "plugin": [
+    "file:///Users/tokyo/.config/opencode/plugins/orca-opencode-status-tui/tui.js"
+  ]
+}

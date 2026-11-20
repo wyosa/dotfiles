@@ -1,0 +1,13 @@
+# Runtimes and dev tools outside Homebrew. chezmoi runs `mise install` when this file changes.
+
+[tools]
+node = "25"
+bun = "latest"
+
+# Go tools (built with Homebrew's go)
+"go:github.com/rhysd/actionlint/cmd/actionlint" = "latest"
+"go:github.com/mfridman/tparse" = "latest"
+"go:go.uber.org/mock/mockgen" = "latest"
+
+# Global npm packages
+"npm:@redocly/cli" = "latest"

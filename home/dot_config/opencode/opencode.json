@@ -1,0 +1,85 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "model": "opencode/gpt-5.5",
+  "small_model": "opencode/gpt-5-nano",
+  "instructions": [
+    "AGENTS.md",
+    "CONTRIBUTING.md"
+  ],
+
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "*.p12": "deny",
+      "*.pfx": "deny",
+      "*.asc": "deny",
+      "*.gpg": "deny",
+      ".netrc": "deny",
+      ".npmrc": "deny",
+      ".pypirc": "deny",
+      "**/.aws/**": "deny",
+      "**/.azure/**": "deny",
+      "**/.config/gh/**": "deny",
+      "**/.config/gcloud/**": "deny",
+      "**/.docker/**": "deny",
+      "**/.gnupg/**": "deny",
+      "**/.kube/**": "deny",
+      "**/.local/share/opencode/**": "deny",
+      "**/.netrc": "deny",
+      "**/.npmrc": "deny",
+      "**/.pypirc": "deny",
+      "**/.ssh/**": "deny"
+    },
+    "grep": "allow",
+    "glob": "allow",
+    "lsp": "allow",
+    "question": "allow",
+    "skill": "allow",
+    "webfetch": "ask",
+    "websearch": "ask",
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "rm *": "deny",
+      "rm -rf *": "deny",
+      "git push*": "deny",
+      "git reset --hard*": "deny",
+      "git clean*": "deny"
+    },
+    "external_directory": "ask",
+    "doom_loop": "ask"
+  },
+
+  "formatter": false,
+
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": false
+    },
+    "server-sequential-thinking": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "@modelcontextprotocol/server-sequential-thinking@2025.12.18"
+      ],
+      "enabled": false
+    },
+    "browsermcp": {
+      "type": "local",
+      "command": ["npx", "-y", "@browsermcp/mcp@latest"],
+      "enabled": true,
+      "timeout": 120000
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Repositories chezmoi clones into place (replaces the old Git submodule).
+# chezmoi never pulls them on its own: commit and pull inside ~/.config/nvim as usual,
+# or run `chezmoi apply --refresh-externals` to fast-forward.
+[".config/nvim"]
+    type = "git-repo"
+    url = "git@github.com:wyosa/nvim.git"

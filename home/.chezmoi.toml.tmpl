@@ -1,0 +1,16 @@
+{{- /* Rendered once by `chezmoi init` into ~/.config/chezmoi/chezmoi.toml. */ -}}
+{{- $name := promptStringOnce . "name" "Git user.name" -}}
+{{- $email := promptStringOnce . "email" "Git user.email" -}}
+# Repository root; chezmoi reads the home/ subdirectory (see .chezmoiroot).
+sourceDir = {{ .chezmoi.workingTree | quote }}
+# Plain files become symlinks into the repository, so edits land in Git directly.
+# Templates (like .gitconfig) are rendered as regular files.
+mode = "symlink"
+
+[data]
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}
+
+[diff]
+    # Show file changes only, not the full text of every run_ script.
+    exclude = ["scripts"]
