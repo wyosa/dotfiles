@@ -115,7 +115,6 @@ cask "tableplus"
 cask "tailscale-app"
 
 # Virtual machines
-cask "crystalfetch"
 cask "utm"
 cask "virtualbox"
 
@@ -158,4 +157,3 @@ mas "Barbee", id: 1548711022
 mas "DigiDoc4", id: 1370791134
 mas "Flow", id: 1423210932
 mas "Numbers", id: 361304891
-mas "RunCat Neo", id: 6757801838

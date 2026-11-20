@@ -105,7 +105,7 @@ for app in "${dock[@]}"; do
 done
 
 # ── Login items ──────────────────────────────────────────────────────────────
-login=(AltTab Raycast Rectangle Mos OrbStack Shottr Barbee RunCatNeo CommandShift BetterDisplay)
+login=(AltTab Raycast Rectangle Mos OrbStack Shottr Barbee CommandShift BetterDisplay)
 for name in "${login[@]}"; do
   app="/Applications/$name.app"
   [[ -d "$app" ]] || { echo "Login item: skipped missing $app"; continue; }
