@@ -5,4 +5,6 @@ set -euo pipefail
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 mise install --yes
-"$(brew --prefix rustup)/bin/rustup" default stable
+rustup="$(brew --prefix rustup)/bin/rustup"
+"$rustup" default stable
+"$rustup" component add rust-src # Standard library sources for rust-analyzer.
