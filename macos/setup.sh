@@ -24,8 +24,9 @@ defaults write com.apple.HIToolbox AppleEnabledInputSources -array \
   '{ "Bundle ID" = "com.apple.PressAndHold"; InputSourceKind = "Non Keyboard Input Method"; }'
 defaults write com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID -string com.apple.keylayout.ABC
 
-# Free system shortcuts for apps: ⌘Space → Raycast, ⇧⌘3/4/5 → Shottr.
-for id in 64 28 29 30 31 184; do
+# Free system shortcuts for apps: ⌘Space → Raycast, ⇧⌘3/4/5 → Shottr,
+# F11 (Show Desktop) → Neovim's debugger.
+for id in 64 28 29 30 31 184 36 37; do
   defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$id" '<dict><key>enabled</key><false/></dict>'
 done
 
