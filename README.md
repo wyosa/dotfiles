@@ -17,7 +17,7 @@ chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_ed25519
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install chezmoi git-lfs && git lfs install
-chezmoi init --apply --source ~/.dotfiles git@github.com:wyosa/.dotfiles.git
+chezmoi init --apply --source ~/.dotfiles git@github.com:wyosa/dotfiles.git
 ```
 
 If a step fails, fix it and run `chezmoi apply` again. The rest is in [MANUAL.md](MANUAL.md).
