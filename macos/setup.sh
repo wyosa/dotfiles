@@ -86,15 +86,15 @@ PY
 
 # ── Dock: these apps, left to right (macOS adds Finder and Trash) ────────────
 dock=(
-  /System/Applications/Calendar.app
-  /System/Applications/Passwords.app
-  /Applications/Bitwarden.app
   /System/Applications/Books.app
+  /System/Applications/Calendar.app
+  /Applications/Bitwarden.app
   /Applications/Obsidian.app
   /Applications/Spotify.app
-  "/Applications/Brave Browser.app"
   /Applications/Discord.app
   /Applications/Telegram.app
+  "/Applications/Brave Browser.app"
+  /Applications/UTM.app
   /Applications/OrbStack.app
   /Applications/TablePlus.app
   /Applications/Ghostty.app
