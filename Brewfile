@@ -104,6 +104,7 @@ cask "claude-code@latest"
 cask "figma"
 cask "ghostty"
 cask "orbstack"
+cask "switchhosts"
 cask "tableplus"
 cask "tailscale-app"
 
